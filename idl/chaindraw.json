@@ -1,0 +1,2382 @@
+{
+  "address": "5TUpP4hsu5Tnu6wrEh9iSbkkNLpdJHLDefYmqPWRr4ES",
+  "metadata": {
+    "name": "chaindraw",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "ChainDraw — weekly on-chain raffle: USDC/USDT tickets, ORAO VRF draw, Supporter NFTs (Metaplex Core)"
+  },
+  "instructions": [
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "authority"
+        },
+        {
+          "name": "mint0"
+        },
+        {
+          "name": "mint1"
+        },
+        {
+          "name": "vault0",
+          "writable": true
+        },
+        {
+          "name": "vault1",
+          "writable": true
+        },
+        {
+          "name": "token_program0"
+        },
+        {
+          "name": "token_program1"
+        },
+        {
+          "name": "associated_token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "chaindraw::ConfigArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_config",
+      "discriminator": [
+        29,
+        158,
+        252,
+        191,
+        10,
+        83,
+        219,
+        99
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "chaindraw::ConfigArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_admin",
+      "discriminator": [
+        251,
+        163,
+        0,
+        52,
+        91,
+        194,
+        187,
+        92
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_admin",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "create_tier",
+      "docs": [
+        "Cria um nível de NFT Supporter (ex.: Típico 1%, Entusiasta 2%, Rei 5%, ou especiais como \"Pai Natal\").",
+        "Cria também a coleção Metaplex Core, cuja autoridade é o PDA do programa."
+      ],
+      "discriminator": [
+        64,
+        146,
+        139,
+        178,
+        95,
+        123,
+        94,
+        244
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "tier",
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "authority"
+        },
+        {
+          "name": "mpl_core"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": "u16"
+        },
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "chaindraw::TierArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_tier",
+      "discriminator": [
+        22,
+        250,
+        234,
+        251,
+        201,
+        246,
+        98,
+        116
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "tier",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": "u16"
+        },
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "chaindraw::TierArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "mint_supporter",
+      "docs": [
+        "Compra um NFT Supporter: paga `tier.price` (USDC ou USDT) à carteira da equipa e recebe o NFT."
+      ],
+      "discriminator": [
+        207,
+        173,
+        133,
+        205,
+        113,
+        173,
+        182,
+        247
+      ],
+      "accounts": [
+        {
+          "name": "buyer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "tier",
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "writable": true
+        },
+        {
+          "name": "asset",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "authority"
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "buyer_ata",
+          "writable": true
+        },
+        {
+          "name": "team_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "mpl_core"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": "u16"
+        },
+        {
+          "name": "mint_idx",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "init_jackpot",
+      "docs": [
+        "Abre a próxima ronda (permissionless). A ronda anterior tem de estar fechada.",
+        "Cria a conta do prémio acumulado (permissionless, uma única vez)."
+      ],
+      "discriminator": [
+        157,
+        13,
+        202,
+        41,
+        170,
+        219,
+        207,
+        179
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "jackpot",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_round",
+      "discriminator": [
+        66,
+        235,
+        123,
+        240,
+        8,
+        35,
+        185,
+        159
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "prev_round",
+          "optional": true
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_page",
+      "docs": [
+        "Cria a página seguinte de bilhetes (240 bilhetes por página). Quem paga recebe o rent de volta ao fechar."
+      ],
+      "discriminator": [
+        90,
+        127,
+        28,
+        131,
+        203,
+        232,
+        77,
+        26
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "page",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "round_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "buy_tickets",
+      "docs": [
+        "Compra 1..N bilhetes. `codes` = códigos de 5 caracteres [A-Z0-9].",
+        "Se `discount_asset` + `tier` forem passados, aplica o desconto do NFT Supporter (tem de ser do comprador)."
+      ],
+      "discriminator": [
+        48,
+        16,
+        122,
+        137,
+        24,
+        214,
+        198,
+        58
+      ],
+      "accounts": [
+        {
+          "name": "buyer",
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "page",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "buyer_ata",
+          "writable": true
+        },
+        {
+          "name": "authority"
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "discount_asset",
+          "optional": true
+        },
+        {
+          "name": "tier",
+          "docs": [
+            "Nível do NFT (conta do programa → autêntica)"
+          ],
+          "optional": true
+        }
+      ],
+      "args": [
+        {
+          "name": "round_id",
+          "type": "u64"
+        },
+        {
+          "name": "mint_idx",
+          "type": "u8"
+        },
+        {
+          "name": "codes",
+          "type": {
+            "vec": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "close_round",
+      "docs": [
+        "Fecha as vendas (permissionless, depois de `close_ts`) e fixa a seed do pedido ORAO.",
+        "A seed inclui o hash de um slot posterior ao fecho → imprevisível antes do fecho."
+      ],
+      "discriminator": [
+        149,
+        14,
+        81,
+        88,
+        230,
+        226,
+        234,
+        37
+      ],
+      "accounts": [
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "slot_hashes"
+        }
+      ],
+      "args": [
+        {
+          "name": "round_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "reroll_seed",
+      "docs": [
+        "Admin: se o ORAO não respondeu (24h depois do sorteio), gera uma nova seed.",
+        "Só é possível se a aleatoriedade da seed atual NÃO estiver preenchida (não dá para \"escolher\" resultado)."
+      ],
+      "discriminator": [
+        136,
+        233,
+        45,
+        121,
+        133,
+        91,
+        213,
+        213
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "randomness"
+        },
+        {
+          "name": "slot_hashes"
+        }
+      ],
+      "args": [
+        {
+          "name": "round_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "reveal",
+      "docs": [
+        "Revela o código vencedor a partir do ORAO VRF (permissionless, depois de `draw_ts`)."
+      ],
+      "discriminator": [
+        9,
+        35,
+        59,
+        190,
+        167,
+        249,
+        76,
+        115
+      ],
+      "accounts": [
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "randomness"
+        }
+      ],
+      "args": [
+        {
+          "name": "round_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "settle_page",
+      "docs": [
+        "Conta os acertos de uma página (permissionless)."
+      ],
+      "discriminator": [
+        124,
+        133,
+        192,
+        29,
+        69,
+        119,
+        185,
+        222
+      ],
+      "accounts": [
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "page",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "round_id",
+          "type": "u64"
+        },
+        {
+          "name": "index",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "finalize",
+      "docs": [
+        "Distribui o pote de uma moeda (permissionless, depois de todas as páginas contadas)."
+      ],
+      "discriminator": [
+        171,
+        61,
+        218,
+        56,
+        127,
+        115,
+        12,
+        217
+      ],
+      "accounts": [
+        {
+          "name": "config"
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "jackpot",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "authority"
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "reserves_ata",
+          "writable": true
+        },
+        {
+          "name": "projects_ata",
+          "writable": true
+        },
+        {
+          "name": "legal_ata",
+          "writable": true
+        },
+        {
+          "name": "team_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "round_id",
+          "type": "u64"
+        },
+        {
+          "name": "mint_idx",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "claim",
+      "docs": [
+        "Paga o prémio de um bilhete vencedor ao dono (permissionless — o bot paga toda a gente automaticamente)."
+      ],
+      "discriminator": [
+        62,
+        198,
+        214,
+        193,
+        213,
+        159,
+        108,
+        210
+      ],
+      "accounts": [
+        {
+          "name": "config"
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "page",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "authority"
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "owner_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "round_id",
+          "type": "u64"
+        },
+        {
+          "name": "page_index",
+          "type": "u32"
+        },
+        {
+          "name": "entry",
+          "type": "u32"
+        },
+        {
+          "name": "mint_idx",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "sweep_unclaimed",
+      "docs": [
+        "Depois do prazo de reclamação, prémios não pagos vão para as reservas (permissionless)."
+      ],
+      "discriminator": [
+        64,
+        168,
+        221,
+        224,
+        42,
+        216,
+        138,
+        144
+      ],
+      "accounts": [
+        {
+          "name": "config"
+        },
+        {
+          "name": "round",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "authority"
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "reserves_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "round_id",
+          "type": "u64"
+        },
+        {
+          "name": "mint_idx",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "close_page",
+      "docs": [
+        "Fecha uma página já paga e devolve o rent a quem a criou (permissionless)."
+      ],
+      "discriminator": [
+        205,
+        141,
+        25,
+        179,
+        31,
+        1,
+        103,
+        43
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true
+        },
+        {
+          "name": "round"
+        },
+        {
+          "name": "page",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "round_id",
+          "type": "u64"
+        },
+        {
+          "name": "index",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "list_supporter",
+      "docs": [
+        "Põe um NFT Supporter à venda pelo preço escolhido. O NFT fica guardado pelo programa (escrow)",
+        "até ser vendido ou retirado. Sem comissão: o vendedor recebe o preço inteiro."
+      ],
+      "discriminator": [
+        196,
+        202,
+        75,
+        70,
+        56,
+        251,
+        191,
+        102
+      ],
+      "accounts": [
+        {
+          "name": "seller",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "tier"
+        },
+        {
+          "name": "asset",
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "writable": true
+        },
+        {
+          "name": "listing",
+          "writable": true
+        },
+        {
+          "name": "mpl_core"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": "u16"
+        },
+        {
+          "name": "price",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "cancel_listing",
+      "docs": [
+        "Retira o NFT da venda e devolve-o ao vendedor (e o rent da conta)."
+      ],
+      "discriminator": [
+        41,
+        183,
+        50,
+        232,
+        230,
+        233,
+        157,
+        70
+      ],
+      "accounts": [
+        {
+          "name": "seller",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "listing",
+          "writable": true
+        },
+        {
+          "name": "asset",
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "writable": true
+        },
+        {
+          "name": "mpl_core"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "buy_listing",
+      "docs": [
+        "Compra um NFT da Community Shop: paga o preço pedido (USDC ou USDT) diretamente ao vendedor",
+        "e recebe o NFT. A equipa não recebe nada."
+      ],
+      "discriminator": [
+        115,
+        149,
+        42,
+        108,
+        44,
+        49,
+        140,
+        153
+      ],
+      "accounts": [
+        {
+          "name": "buyer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "listing",
+          "writable": true
+        },
+        {
+          "name": "seller",
+          "writable": true
+        },
+        {
+          "name": "asset",
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "buyer_ata",
+          "writable": true
+        },
+        {
+          "name": "seller_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "mpl_core"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "mint_idx",
+          "type": "u8"
+        },
+        {
+          "name": "max_price",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "chaindraw::Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "chaindraw::Jackpot",
+      "discriminator": [
+        140,
+        46,
+        88,
+        182,
+        39,
+        85,
+        23,
+        131
+      ]
+    },
+    {
+      "name": "chaindraw::Listing",
+      "discriminator": [
+        218,
+        32,
+        50,
+        73,
+        43,
+        134,
+        26,
+        58
+      ]
+    },
+    {
+      "name": "chaindraw::Round",
+      "discriminator": [
+        87,
+        127,
+        165,
+        51,
+        73,
+        78,
+        116,
+        174
+      ]
+    },
+    {
+      "name": "chaindraw::TicketPage",
+      "discriminator": [
+        39,
+        48,
+        124,
+        227,
+        158,
+        247,
+        100,
+        198
+      ]
+    },
+    {
+      "name": "chaindraw::Tier",
+      "discriminator": [
+        18,
+        149,
+        18,
+        34,
+        50,
+        201,
+        207,
+        55
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Sem permissão"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidSplit",
+      "msg": "Percentagens têm de somar 100%"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidArgs",
+      "msg": "Argumentos inválidos"
+    },
+    {
+      "code": 6003,
+      "name": "DecimalsMismatch",
+      "msg": "As duas moedas têm de ter as mesmas casas decimais"
+    },
+    {
+      "code": 6004,
+      "name": "WrongMint",
+      "msg": "Moeda errada"
+    },
+    {
+      "code": 6005,
+      "name": "Paused",
+      "msg": "Sistema em pausa"
+    },
+    {
+      "code": 6006,
+      "name": "MissingPrevRound",
+      "msg": "Falta a ronda anterior"
+    },
+    {
+      "code": 6007,
+      "name": "PrevRoundOpen",
+      "msg": "A ronda anterior ainda está aberta"
+    },
+    {
+      "code": 6008,
+      "name": "RoundNotOpen",
+      "msg": "Ronda não está aberta"
+    },
+    {
+      "code": 6009,
+      "name": "RoundNotClosed",
+      "msg": "Ronda não está fechada"
+    },
+    {
+      "code": 6010,
+      "name": "RoundNotDrawn",
+      "msg": "Sorteio ainda não feito"
+    },
+    {
+      "code": 6011,
+      "name": "RoundNotFinalized",
+      "msg": "Ronda ainda não finalizada"
+    },
+    {
+      "code": 6012,
+      "name": "SalesClosed",
+      "msg": "Vendas fechadas"
+    },
+    {
+      "code": 6013,
+      "name": "TooEarly",
+      "msg": "Ainda é cedo"
+    },
+    {
+      "code": 6014,
+      "name": "InvalidTicketCount",
+      "msg": "Número de bilhetes inválido"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidCode",
+      "msg": "Código inválido (5 caracteres A-Z/0-9)"
+    },
+    {
+      "code": 6016,
+      "name": "WrongPage",
+      "msg": "Página errada"
+    },
+    {
+      "code": 6017,
+      "name": "PageFull",
+      "msg": "Página cheia"
+    },
+    {
+      "code": 6018,
+      "name": "PageNotFull",
+      "msg": "A página atual ainda tem muitos lugares livres"
+    },
+    {
+      "code": 6019,
+      "name": "AlreadySettled",
+      "msg": "Página já contada"
+    },
+    {
+      "code": 6020,
+      "name": "NotAllSettled",
+      "msg": "Nem todas as páginas foram contadas"
+    },
+    {
+      "code": 6021,
+      "name": "AlreadyFinalized",
+      "msg": "Já distribuído"
+    },
+    {
+      "code": 6022,
+      "name": "NotAWinner",
+      "msg": "Este bilhete não é vencedor"
+    },
+    {
+      "code": 6023,
+      "name": "AlreadyClaimed",
+      "msg": "Prémio já pago"
+    },
+    {
+      "code": 6024,
+      "name": "ClaimExpired",
+      "msg": "Prazo para receber o prémio expirou"
+    },
+    {
+      "code": 6025,
+      "name": "AlreadySwept",
+      "msg": "Já transferido para reservas"
+    },
+    {
+      "code": 6026,
+      "name": "UnclaimedPrizes",
+      "msg": "Ainda há prémios por pagar nesta página"
+    },
+    {
+      "code": 6027,
+      "name": "WrongOwner",
+      "msg": "Dono errado"
+    },
+    {
+      "code": 6028,
+      "name": "InvalidSupporter",
+      "msg": "NFT Supporter inválido"
+    },
+    {
+      "code": 6029,
+      "name": "TierInactive",
+      "msg": "Nível NFT inativo"
+    },
+    {
+      "code": 6030,
+      "name": "SoldOut",
+      "msg": "Esgotado"
+    },
+    {
+      "code": 6031,
+      "name": "WrongRandomnessAccount",
+      "msg": "Conta de aleatoriedade errada"
+    },
+    {
+      "code": 6032,
+      "name": "RandomnessNotReady",
+      "msg": "Aleatoriedade ainda não disponível"
+    },
+    {
+      "code": 6033,
+      "name": "AlreadyFulfilled",
+      "msg": "Aleatoriedade já disponível — não é possível trocar"
+    },
+    {
+      "code": 6034,
+      "name": "Overflow",
+      "msg": "Overflow"
+    },
+    {
+      "code": 6035,
+      "name": "SupplyCanOnlyDecrease",
+      "msg": "O máximo de NFTs só pode baixar"
+    },
+    {
+      "code": 6036,
+      "name": "PriceChanged",
+      "msg": "O preço mudou"
+    }
+  ],
+  "types": [
+    {
+      "name": "chaindraw::Config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "operator",
+            "type": "pubkey"
+          },
+          {
+            "name": "mints",
+            "type": {
+              "array": [
+                "pubkey",
+                2
+              ]
+            }
+          },
+          {
+            "name": "decimals",
+            "type": {
+              "array": [
+                "u8",
+                2
+              ]
+            }
+          },
+          {
+            "name": "reserves",
+            "type": "pubkey"
+          },
+          {
+            "name": "projects",
+            "type": "pubkey"
+          },
+          {
+            "name": "legal",
+            "type": "pubkey"
+          },
+          {
+            "name": "team",
+            "type": "pubkey"
+          },
+          {
+            "name": "split",
+            "type": {
+              "defined": {
+                "name": "chaindraw::Split"
+              }
+            }
+          },
+          {
+            "name": "ticket_price",
+            "type": "u64"
+          },
+          {
+            "name": "max_tickets_per_tx",
+            "type": "u8"
+          },
+          {
+            "name": "first_draw_ts",
+            "type": "i64"
+          },
+          {
+            "name": "period",
+            "type": "i64"
+          },
+          {
+            "name": "close_gap",
+            "type": "i64"
+          },
+          {
+            "name": "claim_window",
+            "type": "i64"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "current_round",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "authority_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chaindraw::ConfigArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "operator",
+            "type": "pubkey"
+          },
+          {
+            "name": "reserves",
+            "type": "pubkey"
+          },
+          {
+            "name": "projects",
+            "type": "pubkey"
+          },
+          {
+            "name": "legal",
+            "type": "pubkey"
+          },
+          {
+            "name": "team",
+            "type": "pubkey"
+          },
+          {
+            "name": "split",
+            "type": {
+              "defined": {
+                "name": "chaindraw::Split"
+              }
+            }
+          },
+          {
+            "name": "ticket_price",
+            "type": "u64"
+          },
+          {
+            "name": "max_tickets_per_tx",
+            "type": "u8"
+          },
+          {
+            "name": "first_draw_ts",
+            "type": "i64"
+          },
+          {
+            "name": "period",
+            "type": "i64"
+          },
+          {
+            "name": "close_gap",
+            "type": "i64"
+          },
+          {
+            "name": "claim_window",
+            "type": "i64"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chaindraw::ConfigUpdated",
+      "type": {
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::Entry",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "code",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          },
+          {
+            "name": "flags",
+            "docs": [
+              "bit0 = prémio USDC pago, bit1 = prémio USDT pago"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chaindraw::Jackpot",
+      "docs": [
+        "Prémio acumulado (por moeda) das rondas sem vencedor. O dinheiro está no cofre do programa."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "carry",
+            "type": {
+              "array": [
+                "u64",
+                2
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chaindraw::JackpotChanged",
+      "type": {
+        "fields": [
+          {
+            "name": "round",
+            "type": "u64"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "carry",
+            "type": "u64"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::Listing",
+      "docs": [
+        "NFT Supporter à venda na Community Shop. O PDA [\"listing\", asset] é o dono do NFT enquanto está à venda."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "seller",
+            "type": "pubkey"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "collection",
+            "type": "pubkey"
+          },
+          {
+            "name": "tier",
+            "type": "u16"
+          },
+          {
+            "name": "price",
+            "docs": [
+              "preço em unidades da moeda (6 casas), pago em USDC ou USDT à escolha de quem compra"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "created_ts",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chaindraw::ListingCancelled",
+      "type": {
+        "fields": [
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "seller",
+            "type": "pubkey"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::PrizeClaimed",
+      "type": {
+        "fields": [
+          {
+            "name": "round",
+            "type": "u64"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::Round",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "status",
+            "type": "u8"
+          },
+          {
+            "name": "open_ts",
+            "type": "i64"
+          },
+          {
+            "name": "close_ts",
+            "type": "i64"
+          },
+          {
+            "name": "draw_ts",
+            "type": "i64"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "split",
+            "type": {
+              "defined": {
+                "name": "chaindraw::Split"
+              }
+            }
+          },
+          {
+            "name": "claim_window",
+            "type": "i64"
+          },
+          {
+            "name": "tickets",
+            "type": "u64"
+          },
+          {
+            "name": "pages",
+            "type": "u32"
+          },
+          {
+            "name": "settled_pages",
+            "type": "u32"
+          },
+          {
+            "name": "pot",
+            "type": {
+              "array": [
+                "u64",
+                2
+              ]
+            }
+          },
+          {
+            "name": "seed",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "reroll",
+            "type": "u8"
+          },
+          {
+            "name": "randomness",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          },
+          {
+            "name": "code",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          },
+          {
+            "name": "n5",
+            "type": "u64"
+          },
+          {
+            "name": "n4",
+            "type": "u64"
+          },
+          {
+            "name": "winner_tier",
+            "type": "u8"
+          },
+          {
+            "name": "winners",
+            "type": "u64"
+          },
+          {
+            "name": "per_winner",
+            "type": {
+              "array": [
+                "u64",
+                2
+              ]
+            }
+          },
+          {
+            "name": "claimed",
+            "type": {
+              "array": [
+                "u64",
+                2
+              ]
+            }
+          },
+          {
+            "name": "finalized_mask",
+            "type": "u8"
+          },
+          {
+            "name": "swept_mask",
+            "type": "u8"
+          },
+          {
+            "name": "finalized_ts",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chaindraw::RoundClosed",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "seed",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "tickets",
+            "type": "u64"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::RoundDrawn",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "code",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::RoundFinalized",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "code",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          },
+          {
+            "name": "winner_tier",
+            "type": "u8"
+          },
+          {
+            "name": "winners",
+            "type": "u64"
+          },
+          {
+            "name": "per_winner",
+            "type": {
+              "array": [
+                "u64",
+                2
+              ]
+            }
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::RoundOpened",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "close_ts",
+            "type": "i64"
+          },
+          {
+            "name": "draw_ts",
+            "type": "i64"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::Split",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "prize_bps",
+            "type": "u16"
+          },
+          {
+            "name": "projects_bps",
+            "type": "u16"
+          },
+          {
+            "name": "legal_bps",
+            "type": "u16"
+          },
+          {
+            "name": "team_bps",
+            "type": "u16"
+          },
+          {
+            "name": "reserves_bps",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chaindraw::SupporterListed",
+      "type": {
+        "fields": [
+          {
+            "name": "tier",
+            "type": "u16"
+          },
+          {
+            "name": "seller",
+            "type": "pubkey"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::SupporterMinted",
+      "type": {
+        "fields": [
+          {
+            "name": "tier",
+            "type": "u16"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::SupporterSold",
+      "type": {
+        "fields": [
+          {
+            "name": "tier",
+            "type": "u16"
+          },
+          {
+            "name": "seller",
+            "type": "pubkey"
+          },
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::TicketPage",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round_id",
+            "type": "u64"
+          },
+          {
+            "name": "payer",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u32"
+          },
+          {
+            "name": "count",
+            "type": "u32"
+          },
+          {
+            "name": "settled",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_pad",
+            "type": {
+              "array": [
+                "u8",
+                6
+              ]
+            }
+          },
+          {
+            "name": "entries",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "chaindraw::Entry"
+                  }
+                },
+                240
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "chaindraw::TicketsBought",
+      "type": {
+        "fields": [
+          {
+            "name": "round",
+            "type": "u64"
+          },
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "page",
+            "type": "u32"
+          },
+          {
+            "name": "start_index",
+            "type": "u32"
+          },
+          {
+            "name": "codes",
+            "type": {
+              "vec": {
+                "array": [
+                  "u8",
+                  5
+                ]
+              }
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "discount_bps",
+            "type": "u16"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "chaindraw::Tier",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u16"
+          },
+          {
+            "name": "collection",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "uri",
+            "type": "string"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "discount_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_supply",
+            "type": "u32"
+          },
+          {
+            "name": "minted",
+            "type": "u32"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chaindraw::TierArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "uri",
+            "type": "string"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "discount_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_supply",
+            "type": "u32"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chaindraw::TierUpdated",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "u16"
+          },
+          {
+            "name": "collection",
+            "type": "pubkey"
+          },
+          {
+            "name": "discount_bps",
+            "type": "u16"
+          },
+          {
+            "name": "price",
+            "type": "u64"
+          }
+        ],
+        "kind": "struct"
+      }
+    }
+  ],
+  "events": [
+    {
+      "discriminator": [
+        40,
+        241,
+        230,
+        122,
+        11,
+        19,
+        198,
+        194
+      ],
+      "name": "chaindraw::ConfigUpdated"
+    },
+    {
+      "discriminator": [
+        234,
+        70,
+        8,
+        110,
+        55,
+        41,
+        20,
+        22
+      ],
+      "name": "chaindraw::JackpotChanged"
+    },
+    {
+      "discriminator": [
+        11,
+        46,
+        163,
+        10,
+        103,
+        80,
+        139,
+        194
+      ],
+      "name": "chaindraw::ListingCancelled"
+    },
+    {
+      "discriminator": [
+        213,
+        150,
+        192,
+        76,
+        199,
+        33,
+        212,
+        38
+      ],
+      "name": "chaindraw::PrizeClaimed"
+    },
+    {
+      "discriminator": [
+        45,
+        243,
+        28,
+        22,
+        132,
+        70,
+        175,
+        226
+      ],
+      "name": "chaindraw::RoundClosed"
+    },
+    {
+      "discriminator": [
+        147,
+        89,
+        5,
+        223,
+        177,
+        229,
+        18,
+        87
+      ],
+      "name": "chaindraw::RoundDrawn"
+    },
+    {
+      "discriminator": [
+        43,
+        187,
+        17,
+        193,
+        36,
+        241,
+        48,
+        82
+      ],
+      "name": "chaindraw::RoundFinalized"
+    },
+    {
+      "discriminator": [
+        99,
+        173,
+        228,
+        72,
+        142,
+        57,
+        109,
+        178
+      ],
+      "name": "chaindraw::RoundOpened"
+    },
+    {
+      "discriminator": [
+        119,
+        215,
+        15,
+        214,
+        122,
+        233,
+        243,
+        241
+      ],
+      "name": "chaindraw::SupporterListed"
+    },
+    {
+      "discriminator": [
+        250,
+        76,
+        252,
+        185,
+        11,
+        185,
+        186,
+        14
+      ],
+      "name": "chaindraw::SupporterMinted"
+    },
+    {
+      "discriminator": [
+        133,
+        166,
+        223,
+        109,
+        180,
+        48,
+        29,
+        139
+      ],
+      "name": "chaindraw::SupporterSold"
+    },
+    {
+      "discriminator": [
+        204,
+        103,
+        221,
+        60,
+        70,
+        142,
+        88,
+        233
+      ],
+      "name": "chaindraw::TicketsBought"
+    },
+    {
+      "discriminator": [
+        245,
+        231,
+        223,
+        226,
+        25,
+        115,
+        88,
+        196
+      ],
+      "name": "chaindraw::TierUpdated"
+    }
+  ]
+}

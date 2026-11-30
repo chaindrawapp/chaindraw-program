@@ -1,0 +1,17 @@
+[package]
+name = "chaindraw-tests"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.84"
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+litesvm = "0.7.1"
+solana-sdk = "2.3"
+spl-token = { version = "8", features = ["no-entrypoint"] }
+spl-associated-token-account = { version = "7", features = ["no-entrypoint"] }
+anchor-lang = "=0.32.1"
+chaindraw = { path = "../programs/chaindraw", features = ["no-entrypoint"] }
+sha2 = "0.10"

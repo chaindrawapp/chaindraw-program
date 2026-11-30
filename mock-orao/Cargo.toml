@@ -1,0 +1,17 @@
+[package]
+name = "mock-orao"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "APENAS PARA TESTES LOCAIS: imita o ORAO VRF (cria contas RandomnessV2 já preenchidas)."
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+solana-program = "2.3"
+
+[workspace]
